@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="A lightweight, native macOS Dynamic Island for Claude Code, Codex & local AI agents. Free beta for Apple Silicon.">
+<title>NotchPing · Your AI agents, at a glance</title>
+<style>
+:root{color-scheme:dark;--base:#090a0c;--ink:#f7f8f8;--muted:#aeb7be;--green:#77efb5;--amber:#ffcb76;--line:#ffffff25;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 22%,#14221e 0%,transparent 49%),var(--base);color:var(--ink);line-height:1.55}
+a{color:inherit} a:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:5px}
+.wrap{width:min(100% - 40px,1040px);margin-inline:auto}
+nav,footer{display:flex;justify-content:space-between;align-items:center;gap:12px 22px;flex-wrap:wrap;padding-block:21px;font-size:.875rem}
+nav{border-bottom:1px solid var(--line)} nav a,footer a{text-decoration:none} nav a:hover,footer a:hover{text-decoration:underline}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:700}.brandmark{width:23px;height:12px;border:1px solid #7fbaab;border-radius:8px;box-shadow:0 0 12px #77efb538;position:relative}.brandmark:before{content:"";position:absolute;top:3px;left:4px;width:4px;height:4px;background:var(--green);border-radius:50%}
+.hero{text-align:center;padding-top:clamp(54px,9vw,106px)}
+.kicker,.eyebrow{font-size:.69rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--green)}
+.kicker{display:inline-block;border:1px solid #77efb547;border-radius:100px;padding:6px 12px;background:#77efb50b}
+h1{font-size:clamp(2.65rem,7.9vw,5.6rem);line-height:1.03;letter-spacing:-.065em;margin:17px auto 20px;text-wrap:balance}
+.lede{color:var(--muted);font-size:clamp(1rem,2.3vw,1.2rem);margin:0 auto 23px;max-width:38rem;text-wrap:balance}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:13px;color:#071813;background:var(--green);font-weight:750;font-size:.92rem;text-decoration:none;box-shadow:0 6px 34px #63ecc23a;min-height:46px;max-width:100%}
+.cta:hover{background:#a6ffcf} .fine{font-size:.77rem;color:var(--muted);margin:9px 0 0}
+figure{margin:38px auto 0;max-width:760px}
+.screen{position:relative;min-height:300px;isolation:isolate;border:1px solid #ffffff30;border-radius:23px;background:radial-gradient(ellipse at 37% 9%,#2c4945,transparent 60%),radial-gradient(ellipse at 90% 87%,#56432b,transparent 60%),linear-gradient(150deg,#1c282a,#0c1215 60%);box-shadow:inset 0 1px 0 #ffffff18,0 36px 55px #0007;overflow:hidden}
+.screen:before{content:"";height:30px;position:absolute;inset:0 0 auto;background:#dfeee916;border-bottom:1px solid #ffffff15;z-index:-1}
+.menutext{display:flex;justify-content:space-between;padding:6px 13px;font-size:.69rem;color:#e5f0ed}
+.island{margin:-30px auto 0;width:min(186px,70%);border-radius:0 0 23px 23px;background:#030404;border:1px solid #ffffff20;border-top:0;box-shadow:0 12px 32px #0007;transition:width .42s cubic-bezier(.18,1.4,.42,1)}
+.island[open]{width:min(357px,92%)} summary{height:40px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;font-size:.71rem;color:#d1ded9}
+summary::-webkit-details-marker{display:none}summary > span{display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.48}} @keyframes enter{from{opacity:0;transform:translateY(-7px) scale(.98)}to{opacity:1;transform:none}}
+.island[open] .events{animation:enter .38s cubic-bezier(.18,1.24,.42,1)}
+.events{display:grid;gap:6px;padding:0 10px 10px;text-align:left}.event{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 10px;background:#111615;border:1px solid #ffffff16;border-radius:9px;font-size:.77rem}.event small{display:block;color:#a4b1ac}.state{color:var(--green);font-size:.69rem;text-align:right}.wait{color:var(--amber)}
+.demo-video{margin:28px auto 0;max-width:760px;border-radius:20px;overflow:hidden;border:1px solid #ffffff28;box-shadow:0 28px 50px #0008}
+.demo-video video{display:block;width:100%;height:auto}
+figcaption{font-size:.78rem;color:var(--muted);margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:46px 0 16px}
+.card,.privacy{border:1px solid var(--line);border-radius:18px;background:linear-gradient(155deg,#ffffff0c,#ffffff02);box-shadow:inset 0 1px 0 #ffffff0d}.card{padding:21px}.card:nth-child(2) .eyebrow{color:var(--amber)}
+h2{font-size:1.18rem;line-height:1.2;letter-spacing:-.023em;margin:8px 0}.card p,.privacy p{color:var(--muted);margin:0;font-size:.88rem}
+.privacy{padding:21px;margin:0 0 25px}.privacy h2{margin-top:0} footer{color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:700px){.grid{grid-template-columns:1fr;margin-top:30px}.screen{min-height:285px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main">
+<a class="brand" href="#home"><span class="brandmark" aria-hidden="true"></span>NotchPing</a>
+<a href="https://github.com/ttone33343-cmyk/NotchPing">GitHub ↗</a>
+</nav>
+<main id="home">
+<section class="hero" aria-labelledby="headline">
+<span class="kicker">Free beta · v0.1.0 · 1.1 MB Native SwiftUI</span>
+<h1 id="headline">Your AI agents,<br>at a glance.</h1>
+<p class="lede">A native macOS Dynamic Island for Claude Code, Codex &amp; local AI agents. Catch approval prompts and jump straight back without window-hunting.</p>
+<a class="cta" href="https://github.com/ttone33343-cmyk/NotchPing/releases/latest"><span aria-hidden="true">↓</span> Download Free Beta (macOS 14+ Apple Silicon)</a>
+<p class="fine">NotchPing-0.1.0-arm64.dmg · 100% local · No account required</p>
+<figure>
+<div class="demo-video">
+<video autoplay loop muted playsinline poster="assets/real-expanded.png">
+<source src="assets/demo.mp4" type="video/mp4">
+</video>
+</div>
+<figcaption>10-second preview: live Codex watcher, amber Claude Code approval alert, click-to-jump back to Terminal, and PR Ready completion.</figcaption>
+</figure>
+<figure>
+<div class="screen">
+<div class="menutext" aria-hidden="true"><span>NotchPing</span><span>9:41</span></div>
+<details class="island" open>
+<summary><span><i class="dot" aria-hidden="true"></i>2 agents</span><span>Collapse <b aria-hidden="true">⌄</b></span></summary>
+<div class="events">
+<div class="event"><strong>Codex<small>Refactoring the project index</small></strong><span class="state">Running</span></div>
+<div class="event"><strong>Claude Code<small>Review changes before running tests</small></strong><span class="state wait">Needs approval</span></div>
+</div>
+</details>
+</div>
+<figcaption>Interactive mockup — click or tap the notch bar above to toggle open and closed.</figcaption>
+</figure>
+</section>
+<section class="grid" aria-label="Features">
+<article class="card"><span class="eyebrow">01 · At a glance</span><h2>Built for the notch</h2><p>A spring-loaded island with a zero-config watcher for running Codex and Claude Code processes and loaded Ollama models.</p></article>
+<article class="card"><span class="eyebrow">02 · Get the signal</span><h2>Catch the handoff</h2><p>Install the Claude Code hook in one click for approval and completion alerts. Copy a CLI one-liner to send your own status events.</p></article>
+<article class="card"><span class="eyebrow">03 · Back to work</span><h2>Jump straight back</h2><p>Click any agent card’s jump button to bring its terminal or IDE right back to the front the moment it needs you.</p></article>
+</section>
+<section class="privacy" aria-labelledby="privacy"><h2 id="privacy">100% local.</h2><p>No cloud, account, or telemetry. NotchPing never inspects your code, prompts, or API keys. It only reads local process and status data.</p></section>
+</main>
+<footer><span>NotchPing · Free beta</span><a href="https://github.com/ttone33343-cmyk/NotchPing">GitHub ↗</a><a href="https://github.com/ttone33343-cmyk/NotchPing/issues">Send feedback ↗</a></footer>
+</div>
+</body>
+</html>
